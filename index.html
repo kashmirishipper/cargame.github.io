@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Downloader</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+      background-color: #f2f2f2;
+    }
+    h1 { color: #333; }
+    input[type="text"] {
+      width: 80%;
+      padding: 10px;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin-left: 10px;
+      cursor: pointer;
+    }
+    a#downloadLink {
+      display: block;
+      margin-top: 20px;
+      font-size: 18px;
+      color: blue;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Video Downloader</h1>
+  <p>Paste your video link below and click Download</p>
+  <input type="text" id="videoURL" placeholder="Enter video URL here">
+  <button onclick="downloadVideo()">Download</button>
+
+  <a id="downloadLink" href="#" download style="display:none;">Click here to download your video</a>
+
+  <script>
+    function downloadVideo() {
+      const url = document.getElementById('videoURL').value.trim();
+      const link = document.getElementById('downloadLink');
+
+      if(!url) {
+        alert("Please enter a video URL.");
+        return;
+      }
+
+      // For testing: check if URL ends with .mp4
+      if(!url.endsWith(".mp4")) {
+        alert("This demo works with direct .mp4 links only. Platform URLs need backend API.");
+        return;
+      }
+
+      // Set download link
+      link.href = url;
+      link.style.display = "block";
+      link.innerText = "Click here to download your video";
+      link.download = url.split('/').pop(); // file name from URL
+    }
+  </script>
+
+</body>
+</html>
